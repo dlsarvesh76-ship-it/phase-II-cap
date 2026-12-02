@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bank Policy Analytics | Policy Info Website for Banking Clients</title>
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body id="employee-analytics-page">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-dark navbar-banking sticky-top">
+    <div class="container-fluid px-3">
+      <div class="d-flex align-items-center gap-2">
+        <button class="btn btn-link text-white d-lg-none p-0 me-2" id="sidebar-toggle-btn" aria-label="Toggle navigation">
+          <i class="bi bi-list fs-3"></i>
+        </button>
+        <a class="navbar-brand" href="../employee/dashboard.html">
+          <img src="../assets/images/logo.svg" alt="BankPolicy Logo" height="32">
+        </a>
+      </div>
+
+      <div class="d-flex align-items-center gap-3">
+        <span class="badge bg-warning text-dark px-2 py-1 small d-none d-md-inline" id="emp-bank-name">
+          Loading Bank...
+        </span>
+        <div class="dropdown">
+          <button class="btn btn-link text-white text-decoration-none dropdown-toggle d-flex align-items-center gap-2 p-0" type="button" data-bs-toggle="dropdown">
+            <div class="user-avatar display-user-avatar" style="width: 32px; height: 32px; font-size: 0.85rem; border-radius: 50%; background: #D97706; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #fff;">E</div>
+            <span class="d-none d-md-inline display-user-name fw-semibold small">Bank Employee</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow">
+            <li><button class="dropdown-item text-danger" onclick="logout()"><i class="bi bi-box-arrow-right me-2"></i>Sign Out</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Layout Wrapper -->
+  <div class="dashboard-wrapper">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar">
+      <div class="sidebar-header">
+        <div class="user-avatar display-user-avatar" style="background: #D97706;">E</div>
+        <div class="user-info">
+          <div class="user-name display-user-name">Staff Member</div>
+          <div class="user-role display-user-role">BANK EMPLOYEE</div>
+        </div>
+      </div>
+
+      <ul class="sidebar-menu">
+        <li class="menu-category">Operations</li>
+        <li class="menu-item">
+          <a href="../employee/dashboard.html" class="menu-link">
+            <i class="bi bi-speedometer2"></i>
+            <span>Overview</span>
+          </a>
+        </li>
+        <li class="menu-item">
+          <a href="../employee/policies.html" class="menu-link">
+            <i class="bi bi-collection"></i>
+            <span>Bank Policies</span>
+          </a>
+        </li>
+        <li class="menu-item">
+          <a href="../employee/add-policy.html" class="menu-link">
+            <i class="bi bi-plus-circle"></i>
+            <span>Publish New Policy</span>
+          </a>
+        </li>
+        <li class="menu-item">
+          <a href="../employee/analytics.html" class="menu-link active">
+            <i class="bi bi-bar-chart-line"></i>
+            <span>Policy Analytics</span>
+          </a>
+        </li>
+        <li class="menu-item">
+          <a href="../employee/activity.html" class="menu-link">
+            <i class="bi bi-activity"></i>
+            <span>Customer Activity</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-outline-light w-100 btn-sm d-flex align-items-center justify-content-center gap-2" onclick="logout()">
+          <i class="bi bi-box-arrow-right"></i> Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-content">
+      <div class="dashboard-title-bar">
+        <div>
+          <h2>Bank Policy Analytics</h2>
+          <p>Performance metrics for your bank's policies.</p>
+        </div>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-md-6">
+          <div class="card shadow-sm h-100">
+            <div class="card-header bg-white fw-bold">Enrollments by Policy</div>
+            <div class="card-body">
+              <canvas id="emp-analytics-enrollment-chart"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card shadow-sm h-100">
+            <div class="card-header bg-white fw-bold">Average Ratings by Policy</div>
+            <div class="card-body">
+              <canvas id="emp-analytics-rating-chart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-card-header">
+          <h5 class="fw-bold mb-0 text-dark"><i class="bi bi-bar-chart-line text-primary me-2"></i>Policy Metrics</h5>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-banking" id="emp-analytics-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Policy Name</th>
+                <th>Bank</th>
+                <th>Type</th>
+                <th>Rate</th>
+                <th>Tenure</th>
+                <th>Status</th>
+                <th>Enrollments</th>
+                <th>Avg Rating</th>
+                <th>Reviews</th>
+              </tr>
+            </thead>
+            <tbody id="emp-analytics-tbody">
+              <tr>
+                <td colspan="10" class="text-center text-muted py-4">Loading analytics data...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container position-fixed top-0 end-0 p-3"></div>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Application JS -->
+  <script src="../js/api.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/employee.js"></script>
+</body>
+</html>

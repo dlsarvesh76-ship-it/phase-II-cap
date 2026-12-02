@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Policy Info Website for Banking Clients | Centralized Banking Portal</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-banking sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="assets/images/logo.svg" alt="BankPolicy Logo" height="38">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
+          <li class="nav-item">
+            <a class="nav-link active" href="index.html"><i class="bi bi-house-door me-1"></i> Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#about"><i class="bi bi-info-circle me-1"></i> About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#features"><i class="bi bi-grid me-1"></i> Features</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#roles"><i class="bi bi-people me-1"></i> Portals</a>
+          </li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2" id="nav-auth-buttons">
+          <a href="login.html" class="nav-link text-white"><i class="bi bi-box-arrow-in-right me-1"></i> Login</a>
+          <a href="register.html" class="nav-link btn-nav-primary"><i class="bi bi-person-plus me-1"></i> Register</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero-section">
+    <div class="container position-relative" style="z-index: 2;">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7 text-center text-lg-start">
+          <span class="badge bg-warning text-dark px-3 py-2 rounded-pill fw-bold mb-3">
+            <i class="bi bi-shield-check me-1"></i> Centralized Institutional Banking Portal
+          </span>
+          <h1 class="hero-title">Find the Right Banking Policy for You</h1>
+          <p class="hero-subtitle mx-auto mx-lg-0">
+            Explore banking policies, compare benefits, read client reviews, and get personalized suggestions with our AI-powered assistant.
+          </p>
+          <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
+            <a href="register.html" class="btn btn-accent btn-lg">
+              <i class="bi bi-person-plus me-2"></i> Get Started as Client
+            </a>
+           
+          </div>
+          <div class="mt-4 pt-3 border-top border-white border-opacity-25 d-flex flex-wrap gap-4 text-white-50 small justify-content-center justify-content-lg-start">
+            <div><i class="bi bi-check-circle-fill text-warning me-1"></i> Multi-Bank Comparison</div>
+            <div><i class="bi bi-check-circle-fill text-warning me-1"></i> Real Verified Reviews</div>
+            <div><i class="bi bi-check-circle-fill text-warning me-1"></i> 24/7 AI Policy Guidance</div>
+          </div>
+        </div>
+        <div class="col-lg-5 d-none d-lg-block text-center">
+          <!-- Right-side illustration area (reserved) -->
+        </div>
+      </div>
+    </div>
+  </header>
+   <!-- User Role Selection Section -->
+  <section class="py-5 bg" id="roles">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Select Your Role</h2>
+        <p class="section-subtitle">Dedicated portals tailored to retail banking clients, bank personnel, and administrators.</p>
+      </div>
+
+
+ 
+      <div class="row g-4 justify-content-center">
+        <!-- Client Portal -->
+        <div class="col-md-6 col-lg-4">
+          <div class="banking-card role-card client">
+            <div class="role-icon-wrapper">
+              <i class="bi bi-person-badge"></i>
+            </div>
+            <h4 class="fw-bold mb-2">Banking Client</h4>
+            <p class="text-muted small mb-4">
+              Explore policies, side-by-side comparison, read client reviews, select policies, and get automated AI recommendations.
+            </p>
+            <a href="login.html" class="btn btn-outline-primary w-100">Client Access</a>
+          </div>
+        </div>
+
+        <!-- Bank Employee Portal -->
+        <div class="col-md-6 col-lg-4">
+          <div class="banking-card role-card employee">
+            <div class="role-icon-wrapper">
+              <i class="bi bi-bank"></i>
+            </div>
+            <h4 class="fw-bold mb-2">Bank Employee</h4>
+            <p class="text-muted small mb-4">
+              Authorized staff portal to publish new bank policies, update terms, archive products, and inspect client activity.
+            </p>
+            <a href="employee/login.html" class="btn btn-outline-warning text-dark w-100">Employee Login</a>
+          </div>
+        </div>
+
+        <!-- Administrator Portal -->
+        <div class="col-md-6 col-lg-4">
+          <div class="banking-card role-card admin">
+            <div class="role-icon-wrapper">
+              <i class="bi bi-shield-lock"></i>
+            </div>
+            <h4 class="fw-bold mb-2">Administrator</h4>
+            <p class="text-muted small mb-4">
+              Centralized platform governance to manage clients, provision staff accounts, moderate reviews, and track system audits.
+            </p>
+            <a href="admin/login.html" class="btn btn-outline-danger w-100">Admin Console</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="py-5 bg-light" id="about">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Why Choose Us</h2>
+        <p class="section-subtitle">Bridging the gap between commercial banks and retail clients with complete transparency.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="banking-card why-card h-100">
+            <div class="why-icon text-primary"><i class="bi bi-diagram-3"></i></div>
+            <h5 class="fw-bold">Centralized Hub</h5>
+            <p class="text-muted small mb-0">Unified repository of policies from multiple commercial banks without visiting individual branches.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="banking-card why-card h-100">
+            <div class="why-icon text-primary"><i class="bi bi-arrow-left-right"></i></div>
+            <h5 class="fw-bold">Side-by-Side Matrix</h5>
+            <p class="text-muted small mb-0">Compare interest rates, tenure, benefits, and eligibility side-by-side with zero hidden fees.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="banking-card why-card h-100">
+            <div class="why-icon text-primary"><i class="bi bi-robot"></i></div>
+            <h5 class="fw-bold">AI Policy Assistant</h5>
+            <p class="text-muted small mb-0">Ask natural language questions about complex policy clauses, terms, and repayment calculations.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="banking-card why-card h-100">
+            <div class="why-icon text-primary"><i class="bi bi-patch-check"></i></div>
+            <h5 class="fw-bold">Verified Client Reviews</h5>
+            <p class="text-muted small mb-0">Honest feedback and ratings from verified banking clients who actively use the policies.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Highlight -->
+  <section class="py-5 bg-white" id="features">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <span class="badge bg-secondary mb-2">Smart Decision Making</span>
+          <h2 class="fw-bold text-dark mb-3">Compare Banking Policies with Clarity</h2>
+          <p class="text-muted mb-4">
+            Avoid confusion between multiple bank brochures. Our automated comparison engine allows you to inspect interest rates, minimum investment amounts, processing fees, and mandatory eligibility criteria side-by-side.
+          </p>
+          <ul class="list-unstyled feature-list">
+            <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> Compare up to 4 commercial bank policies at once.</li>
+            <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> Automatic calculation of tenure in years and months.</li>
+            <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> Highlighted rate differences and regulatory compliance.</li>
+          </ul>
+          
+        </div>
+        <div class="col-lg-6">
+          <div class="p-4 bg-light rounded-4 shadow-sm border ai-preview">
+            <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3">
+              <span class="fw-bold text-dark"><i class="bi bi-cpu text-primary me-2"></i>AI Assistant Preview</span>
+              <span class="badge bg-success">Online</span>
+            </div>
+            <div class="bg-white p-3 rounded mb-2 border">
+              <small class="text-muted d-block mb-1">User Query</small>
+              <p class="mb-0 fw-semibold text-dark">"What are the eligibility criteria for home loans?"</p>
+            </div>
+            <div class="p-3 rounded border ai-response">
+              <small class="text-primary fw-bold d-block mb-1"><i class="bi bi-robot me-1"></i>AI Assistant</small>
+              <p class="mb-0 text-dark small">
+                "For most commercial home loans, applicants must be salaried or self-employed individuals aged 21-65 years with a minimum monthly income of ₹25,000 and a credit score of 750+."
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Regulatory Disclaimer Banner -->
+  <div class="container py-3">
+    <div class="disclaimer-banner">
+      <i class="bi bi-shield-lock-fill fs-3 text-warning"></i>
+      <div>
+        <strong>Regulatory &amp; Academic Disclaimer:</strong> This portal is designed for academic evaluation and informational convenience. Policy interest rates and guidelines reflect institutional banking data and are governed by central banking regulations.
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer-banking">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <img src="assets/images/logo.svg" alt="BankPolicy Logo" height="36" class="mb-3">
+          <p class="text-muted small">
+            Centralized policy exploration and recommendation platform for retail banking clients. Compare loans, deposits, and savings schemes with transparency.
+          </p>
+        </div>
+        <div class="col-md-3 col-lg-2">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#about">About Platform</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html">Register</a></li>
+          </ul>
+        </div>
+        
+        <div class="col-md-6 col-lg-3">
+          <h5>Institutional Support</h5>
+          <p class="small text-muted mb-2"><i class="bi bi-geo-alt me-2" ></i>Central Banking District, Mumbai, India</p>
+          <p class="small text-muted mb-2"><i class="bi bi-envelope me-2"></i>support@bankpolicy.ac.in</p>
+          <p class="small text-muted"><i class="bi bi-clock me-2"></i>Mon - Fri: 9:00 AM - 6:00 PM IST</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom text-center text-muted">
+        <p class="mb-0">© 2026 Policy Info Website for Banking Clients. Developed for Final-Year Academic Capstone Project.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Chatbot Launcher Button -->
+  <button id="chatbot-launcher" class="chatbot-launcher-btn" title="Open AI Policy Assistant">
+    <i class="bi bi-chat-dots-fill"></i>
+    <span class="pulse-badge"></span>
+  </button>
+
+  <!-- Floating Chatbot Window -->
+  <div id="chatbot-floating-window" class="chatbot-floating-window">
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <div class="chat-avatar"><i class="bi bi-robot"></i></div>
+        <div class="chat-header-title">
+          <h6>AI Banking Assistant</h6>
+          <span class="chat-status-indicator">Online</span>
+        </div>
+      </div>
+      <div class="chat-header-actions">
+        <button id="chat-minimize-btn" title="Minimize"><i class="bi bi-dash-lg"></i></button>
+        <button id="chat-close-btn" title="Close"><i class="bi bi-x-lg"></i></button>
+      </div>
+    </div>
+
+    <!-- Optional Context Banner -->
+    <div id="chat-context-banner" class="chat-context-badge" style="display: none;"></div>
+
+    <div class="chat-messages" id="chat-messages-container">
+      <div class="message assistant">
+        <div class="message-bubble">
+          <div class="small fw-bold text-primary mb-1"><i class="bi bi-robot text-warning me-1"></i>AI Assistant</div>
+          <p class="mb-1">Hello! I am your AI Banking Policy Assistant. How can I help you today?</p>
+          <div class="message-disclaimer">Ask questions about interest rates, eligibility criteria, or policy terms.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Suggestions Bar -->
+    <div class="chat-suggestions">
+      <span class="suggestion-chip">Home loan interest rates?</span>
+      <span class="suggestion-chip">Fixed deposit tenure?</span>
+      <span class="suggestion-chip">Personal loan eligibility?</span>
+    </div>
+
+    <!-- Input Form -->
+    <form class="chat-input-bar" id="chat-input-form">
+      <input type="text" id="chat-message-input" placeholder="Type your banking question..." required autocomplete="off">
+      <button type="submit" class="chat-send-btn"><i class="bi bi-send-fill"></i></button>
+    </form>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Application JS -->
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script>
+    // Update Auth Buttons in Navbar if Logged in
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof isAuthenticated === 'function' && isAuthenticated()) {
+        const user = getUser();
+        const navContainer = document.getElementById('nav-auth-buttons');
+        let portalLink = 'client/dashboard.html';
+        if (user.role === 'employee') portalLink = 'employee/dashboard.html';
+        else if (user.role === 'admin') portalLink = 'admin/dashboard.html';
+
+        navContainer.innerHTML = `
+                 
+          <button onclick="logout()" class="btn btn-accent btn-sm">
+            <i class="bi bi-box-arrow-right me-1"></i> Login
+          </button>
+        `;
+      }
+    });
+  </script>
+</body>
+</html>

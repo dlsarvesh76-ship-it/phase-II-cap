@@ -1,0 +1,128 @@
+/**
+ * Policy Info Website for Banking Clients
+ * Responsive Stylesheet (responsive.css)
+ */
+
+/* Responsive Mobile Navigation & Sidebar */
+@media (max-width: 991.98px) {
+  .dashboard-wrapper {
+    flex-direction: column;
+  }
+
+  .dashboard-sidebar {
+    width: 100%;
+    position: fixed;
+    top: 72px;
+    left: -100%;
+    bottom: 0;
+    z-index: 1045;
+    transition: left 0.3s ease;
+  }
+
+  .dashboard-sidebar.show {
+    left: 0;
+  }
+
+  .sidebar-backdrop {
+    display: none;
+    position: fixed;
+    top: 72px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1040;
+  }
+
+  .sidebar-backdrop.show {
+    display: block;
+  }
+
+  .dashboard-content {
+    padding: 1.25rem 1rem;
+  }
+
+  .hero-title {
+    font-size: 2.1rem;
+  }
+
+  .hero-section {
+    padding: 3rem 0;
+    text-align: center;
+  }
+
+  .hero-subtitle {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .stat-card {
+    margin-bottom: 1rem;
+  }
+
+  .table-responsive {
+    border: 0;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hero-title {
+    font-size: 1.8rem;
+  }
+
+  .section-title {
+    font-size: 1.75rem;
+  }
+
+  .auth-card {
+    box-shadow: none;
+    border: none;
+  }
+
+  .auth-wrapper {
+    padding: 1.5rem 0.5rem;
+  }
+
+  .auth-body {
+    padding: 1.5rem 1rem;
+  }
+
+  .auth-header {
+    padding: 1.75rem 1rem;
+  }
+
+  .role-tabs {
+    flex-direction: column;
+  }
+
+  .dashboard-title-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .comparison-bar .d-flex {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .stat-card {
+    padding: 1.1rem;
+  }
+
+  .stat-card-info .stat-number {
+    font-size: 1.6rem;
+  }
+
+  .stat-card-icon {
+    width: 46px;
+    height: 46px;
+    font-size: 1.4rem;
+  }
+}

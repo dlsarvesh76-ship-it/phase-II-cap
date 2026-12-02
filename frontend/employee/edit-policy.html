@@ -1,0 +1,215 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Policy Specifications | Bank Employee Portal</title>
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-dark navbar-banking sticky-top">
+    <div class="container-fluid px-3">
+      <div class="d-flex align-items-center gap-2">
+        <button class="btn btn-link text-white d-lg-none p-0 me-2" id="sidebar-toggle-btn" aria-label="Toggle navigation">
+          <i class="bi bi-list fs-3"></i>
+        </button>
+        <a class="navbar-brand" href="../employee/dashboard.html">
+          <img src="../assets/images/logo.svg" alt="BankPolicy Logo" height="32">
+        </a>
+      </div>
+
+      <div class="d-flex align-items-center gap-3">
+        <div class="dropdown">
+          <button class="btn btn-link text-white text-decoration-none dropdown-toggle d-flex align-items-center gap-2 p-0" type="button" data-bs-toggle="dropdown">
+            <div class="user-avatar display-user-avatar" style="width: 32px; height: 32px; font-size: 0.85rem; border-radius: 50%; background: #D97706; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #fff;">E</div>
+            <span class="d-none d-md-inline display-user-name fw-semibold small">Bank Employee</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow">
+            <li><button class="dropdown-item text-danger" onclick="logout()"><i class="bi bi-box-arrow-right me-2"></i>Sign Out</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Layout Wrapper -->
+  <div class="dashboard-wrapper">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar">
+      <div class="sidebar-header">
+        <div class="user-avatar display-user-avatar" style="background: #D97706;">E</div>
+        <div class="user-info">
+          <div class="user-name display-user-name">Staff Member</div>
+          <div class="user-role display-user-role">BANK EMPLOYEE</div>
+        </div>
+      </div>
+
+      <ul class="sidebar-menu">
+        <li class="menu-category">Operations</li>
+        <li class="menu-item">
+          <a href="../employee/dashboard.html" class="menu-link">
+            <i class="bi bi-speedometer2"></i>
+            <span>Overview</span>
+          </a>
+        </li>
+        <li class="menu-item">
+          <a href="../employee/policies.html" class="menu-link active">
+            <i class="bi bi-collection"></i>
+            <span>Bank Policies</span>
+          </a>
+        </li>
+        <li class="menu-item">
+          <a href="../employee/add-policy.html" class="menu-link">
+            <i class="bi bi-plus-circle"></i>
+            <span>Publish New Policy</span>
+          </a>
+        </li>
+        <li class="menu-item">
+          <a href="../employee/activity.html" class="menu-link">
+            <i class="bi bi-activity"></i>
+            <span>Customer Activity</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-outline-light w-100 btn-sm d-flex align-items-center justify-content-center gap-2" onclick="logout()">
+          <i class="bi bi-box-arrow-right"></i> Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-content">
+      <div class="dashboard-title-bar">
+        <div>
+          <h2>Edit Policy Specifications</h2>
+          <p>Update rates, terms, and status for your bank's published product.</p>
+        </div>
+        <a href="../employee/policies.html" class="btn btn-outline-secondary btn-sm">
+          <i class="bi bi-arrow-left me-1"></i> Back to Policies
+        </a>
+      </div>
+
+      <div class="banking-card p-4">
+        <form id="employee-edit-policy-form">
+          <div class="row g-3">
+            <!-- Policy Name -->
+            <div class="col-md-5">
+              <label for="policy_name" class="form-label small fw-bold">Policy Title / Name *</label>
+              <input type="text" class="form-control" id="policy_name" required>
+            </div>
+
+            <!-- Policy SKU Code -->
+            <div class="col-md-3">
+              <label for="policy_code" class="form-label small fw-bold">Policy SKU Code *</label>
+              <input type="text" class="form-control" id="policy_code" required>
+            </div>
+
+            <!-- Policy Type -->
+            <div class="col-md-4">
+              <label for="policy_type" class="form-label small fw-bold">Product Category *</label>
+              <select class="form-select" id="policy_type" required>
+                <option value="Home Loan">Home Loan</option>
+                <option value="Personal Loan">Personal Loan</option>
+                <option value="Fixed Deposit">Fixed Deposit</option>
+                <option value="Savings Account">Savings Account</option>
+                <option value="Vehicle Loan">Vehicle Loan</option>
+                <option value="Education Loan">Education Loan</option>
+                <option value="Insurance & Wealth">Insurance & Wealth</option>
+              </select>
+            </div>
+
+            <!-- Interest Rate -->
+            <div class="col-md-3">
+              <label for="interest_rate" class="form-label small fw-bold">Interest Rate (% p.a.) *</label>
+              <input type="number" class="form-control" id="interest_rate" step="0.01" min="0" required>
+            </div>
+
+            <!-- Tenure (Months) -->
+            <div class="col-md-3">
+              <label for="tenure_months" class="form-label small fw-bold">Tenure (Months) *</label>
+              <input type="number" class="form-control" id="tenure_months" min="1" required>
+            </div>
+
+            <!-- Status -->
+            <div class="col-md-3">
+              <label for="status" class="form-label small fw-bold">Public Status *</label>
+              <select class="form-select" id="status">
+                <option value="active">Active (Public)</option>
+                <option value="inactive">Inactive (Archived)</option>
+              </select>
+            </div>
+
+            <!-- Minimum Amount -->
+            <div class="col-md-3">
+              <label for="min_amount" class="form-label small fw-bold">Minimum Amount (â‚¹)</label>
+              <input type="number" class="form-control" id="min_amount" min="0" step="5000">
+            </div>
+
+            <!-- Maximum Amount -->
+            <div class="col-md-3">
+              <label for="max_amount" class="form-label small fw-bold">Maximum Amount (â‚¹)</label>
+              <input type="number" class="form-control" id="max_amount" min="0" step="10000">
+            </div>
+
+            <!-- Description -->
+            <div class="col-12">
+              <label for="description" class="form-label small fw-bold">Policy Description *</label>
+              <textarea class="form-control" id="description" rows="3" required></textarea>
+            </div>
+
+            <!-- Benefits -->
+            <div class="col-12">
+              <label for="benefits" class="form-label small fw-bold">Key Benefits & Value Propositions</label>
+              <textarea class="form-control" id="benefits" rows="3"></textarea>
+            </div>
+
+            <!-- Eligibility -->
+            <div class="col-12">
+              <label for="eligibility" class="form-label small fw-bold">Eligibility Criteria</label>
+              <textarea class="form-control" id="eligibility" rows="3"></textarea>
+            </div>
+
+            <!-- Terms & Conditions -->
+            <div class="col-12">
+              <label for="terms_conditions" class="form-label small fw-bold">Terms, Conditions & Regulatory Clauses</label>
+              <textarea class="form-control" id="terms_conditions" rows="3"></textarea>
+            </div>
+
+            <div class="col-12 mt-4 d-flex gap-2">
+              <button type="submit" class="btn btn-primary px-4">
+                <i class="bi bi-save me-1"></i> Update Policy
+              </button>
+              <a href="../employee/policies.html" class="btn btn-outline-secondary px-4">
+                Cancel
+              </a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container position-fixed top-0 end-0 p-3"></div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Application JS -->
+  <script src="../js/api.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/employee.js"></script>
+</body>
+</html>

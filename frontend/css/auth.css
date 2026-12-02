@@ -1,0 +1,168 @@
+/**
+ * Policy Info Website for Banking Clients
+ * Authentication Stylesheet (auth.css)
+ */
+
+.auth-wrapper {
+  min-height: calc(100vh - 160px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1rem;
+  background: radial-gradient(circle at top left, #EBF3F8 0%, #F4F7F9 100%);
+}
+
+.auth-card {
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 10px 40px rgba(11, 60, 93, 0.1);
+  overflow: hidden;
+  width: 100%;
+  max-width: 520px;
+  transition: var(--transition);
+}
+
+.auth-card.wide {
+  max-width: 680px;
+}
+
+.auth-header {
+  background: linear-gradient(135deg, var(--primary-navy-dark) 0%, var(--primary-navy) 100%);
+  color: #fff;
+  padding: 2.25rem 2rem;
+  text-align: center;
+  position: relative;
+}
+
+.auth-header h3 {
+  color: #fff;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.auth-header p {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.95rem;
+  margin-bottom: 0;
+}
+
+.auth-icon-badge {
+  width: 64px;
+  height: 64px;
+  background-color: rgba(255, 255, 255, 0.15);
+  border: 2px solid var(--accent-gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.25rem;
+  font-size: 1.8rem;
+  color: var(--accent-gold);
+}
+
+.auth-body {
+  padding: 2.25rem 2rem;
+}
+
+/* Role Selector Tabs */
+.role-tabs {
+  display: flex;
+  background-color: #E2E8F0;
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 1.8rem;
+  gap: 4px;
+}
+
+.role-tab-btn {
+  flex: 1;
+  text-align: center;
+  padding: 0.55rem 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border: none;
+  background: transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.role-tab-btn.active {
+  background-color: #fff;
+  color: var(--primary-navy);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Form Controls */
+.form-floating > .form-control:focus ~ label,
+.form-floating > .form-control:not(:placeholder-shown) ~ label {
+  color: var(--primary-navy);
+  opacity: 0.85;
+}
+
+.form-control {
+  border: 1px solid #CBD5E1;
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  transition: var(--transition);
+}
+
+.form-control:focus {
+  border-color: var(--secondary-blue);
+  box-shadow: 0 0 0 3px rgba(50, 140, 193, 0.2);
+}
+
+.password-toggle-wrap {
+  position: relative;
+}
+
+.password-toggle-btn {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  font-size: 1.1rem;
+  z-index: 10;
+}
+
+.password-toggle-btn:hover {
+  color: var(--primary-navy);
+}
+
+.auth-footer {
+  text-align: center;
+  padding: 1.25rem 2rem 2rem;
+  border-top: 1px solid var(--card-border);
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.auth-footer a {
+  font-weight: 600;
+  color: var(--primary-navy);
+}
+
+.auth-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Alert inside Auth */
+.auth-alert {
+  display: none;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+}

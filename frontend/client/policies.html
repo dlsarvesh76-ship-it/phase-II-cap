@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Banking Policies | Policy Info Website for Banking Clients</title>
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/chatbot.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-dark navbar-banking sticky-top">
+    <div class="container-fluid px-3">
+      <div class="d-flex align-items-center gap-2">
+        <button class="btn btn-link text-white d-lg-none p-0 me-2" id="sidebar-toggle-btn" aria-label="Toggle navigation">
+          <i class="bi bi-list fs-3"></i>
+        </button>
+        <a class="navbar-brand" href="../client/dashboard.html">
+          <img src="../assets/images/logo.svg" alt="BankPolicy Logo" height="32">
+        </a>
+      </div>
+
+      <div class="d-flex align-items-center gap-3">
+        <a href="../client/chatbot.html" class="btn btn-sm btn-outline-light d-none d-md-inline-flex align-items-center gap-1">
+          <i class="bi bi-robot text-warning"></i> AI Assistant
+        </a>
+        <div class="dropdown">
+          <button class="btn btn-link text-white text-decoration-none dropdown-toggle d-flex align-items-center gap-2 p-0" type="button" data-bs-toggle="dropdown">
+            <div class="user-avatar display-user-avatar" style="width: 32px; height: 32px; font-size: 0.85rem; border-radius: 50%; background: var(--secondary-blue); display: flex; align-items: center; justify-content: center; font-weight: bold;">U</div>
+            <span class="d-none d-md-inline display-user-name fw-semibold small">Client</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow">
+            <li><a class="dropdown-item" href="../client/profile.html"><i class="bi bi-person me-2"></i>My Profile</a></li>
+            <li><a class="dropdown-item" href="../client/my-policies.html"><i class="bi bi-folder-check me-2"></i>My Policies</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><button class="dropdown-item text-danger" onclick="logout()"><i class="bi bi-box-arrow-right me-2"></i>Logout</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Layout Wrapper -->
+  <div class="dashboard-wrapper">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar">
+      <div class="sidebar-header">
+        <div class="user-avatar display-user-avatar">U</div>
+        <div class="user-info">
+          <div class="user-name display-user-name">Client User</div>
+          <div class="user-role display-user-role">CLIENT</div>
+        </div>
+      </div>
+
+      <ul class="sidebar-menu">
+        <li class="menu-category">Main Menu</li>
+        <li class="menu-item">
+          <a href="../client/dashboard.html" class="menu-link">
+            <i class="bi bi-speedometer2"></i>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li class="menu-item">
+          <a href="../client/policies.html" class="menu-link active">
+            <i class="bi bi-collection"></i>
+            <span>Browse Policies</span>
+          </a>
+        </li>
+        <li class="menu-item">
+          <a href="../client/my-policies.html" class="menu-link">
+            <i class="bi bi-bookmark-check"></i>
+            <span>My Policies</span>
+          </a>
+        </li>
+        <li class="menu-item">
+          <a href="../client/reviews.html" class="menu-link">
+            <i class="bi bi-star"></i>
+            <span>My Reviews</span>
+          </a>
+        </li>
+
+        <li class="menu-category">Intelligence</li>
+        <li class="menu-item">
+          <a href="../client/chatbot.html" class="menu-link">
+            <i class="bi bi-robot"></i>
+            <span>AI Policy Assistant</span>
+          </a>
+        </li>
+
+        <li class="menu-category">Account</li>
+        <li class="menu-item">
+          <a href="../client/profile.html" class="menu-link">
+            <i class="bi bi-person-gear"></i>
+            <span>Profile Settings</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-outline-light w-100 btn-sm d-flex align-items-center justify-content-center gap-2" onclick="logout()">
+          <i class="bi bi-box-arrow-right"></i> Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-content">
+      <div class="dashboard-title-bar">
+        <div>
+          <h2>Explore Banking Policies</h2>
+          <p>Search, filter, compare benefits, and select from verified institutional banking policies.</p>
+        </div>
+        <div>
+          <span class="badge bg-light text-dark border px-3 py-2 fs-6" id="policy-count-display">
+            Loading policies...
+          </span>
+        </div>
+      </div>
+
+      <!-- Filters Card -->
+      <div class="banking-card p-3 mb-4 shadow-sm">
+        <form id="policy-filter-form">
+          <div class="row g-3 align-items-end">
+            <!-- Keyword Search -->
+            <div class="col-lg-4 col-md-6">
+              <label class="form-label small text-secondary fw-semibold mb-1">Search Keywords</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light text-muted"><i class="bi bi-search"></i></span>
+                <input type="text" class="form-control" id="search-keyword" placeholder="Search by policy name, loan, terms...">
+              </div>
+            </div>
+
+            <!-- Bank Selection -->
+            <div class="col-lg-3 col-md-6">
+              <label class="form-label small text-secondary fw-semibold mb-1">Banking Institution</label>
+              <select class="form-select" id="filter-bank">
+                <option value="">All Partner Banks</option>
+                <option value="HDFC Bank">HDFC Bank</option>
+                <option value="State Bank of India">State Bank of India</option>
+                <option value="ICICI Bank">ICICI Bank</option>
+                <option value="Axis Bank">Axis Bank</option>
+                <option value="Kotak Mahindra Bank">Kotak Mahindra Bank</option>
+              </select>
+            </div>
+
+            <!-- Policy Type -->
+            <div class="col-lg-3 col-md-6">
+              <label class="form-label small text-secondary fw-semibold mb-1">Product Category</label>
+              <select class="form-select" id="filter-type">
+                <option value="">All Categories</option>
+                <option value="Home Loan">Home Loan</option>
+                <option value="Personal Loan">Personal Loan</option>
+                <option value="Fixed Deposit">Fixed Deposit</option>
+                <option value="Savings Account">Savings Account</option>
+                <option value="Vehicle Loan">Vehicle Loan</option>
+                <option value="Education Loan">Education Loan</option>
+                <option value="Insurance & Wealth">Insurance & Wealth</option>
+              </select>
+            </div>
+
+            <!-- Sort By -->
+            <div class="col-lg-2 col-md-6">
+              <label class="form-label small text-secondary fw-semibold mb-1">Sort By</label>
+              <select class="form-select" id="filter-sort">
+                <option value="rating_desc">Highest Rated</option>
+                <option value="rate_asc">Interest: Low to High</option>
+                <option value="rate_desc">Interest: High to Low</option>
+                <option value="newest">Newest Added</option>
+              </select>
+            </div>
+
+            <!-- Interest Rate Range -->
+            <div class="col-lg-5 col-md-8">
+              <label class="form-label small text-secondary fw-semibold mb-1">Interest Rate Range (% p.a.)</label>
+              <div class="d-flex align-items-center gap-2">
+                <input type="number" class="form-control" id="filter-min-rate" placeholder="Min %" step="0.1" min="0">
+                <span class="text-muted fw-bold">-</span>
+                <input type="number" class="form-control" id="filter-max-rate" placeholder="Max %" step="0.1" min="0">
+              </div>
+            </div>
+
+            <!-- Reset Button -->
+            <div class="col-lg-7 col-md-4 text-end">
+              <button type="button" class="btn btn-outline-secondary btn-sm px-3" id="filter-reset-btn">
+                <i class="bi bi-arrow-counterclockwise me-1"></i> Reset Filters
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Policies Grid -->
+      <div class="row" id="policies-grid">
+        <div class="col-12 text-center py-5">
+          <div class="spinner-border text-primary" role="status"></div>
+          <p class="mt-2 text-muted">Retrieving active policies...</p>
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <div class="mt-4" id="pagination-container"></div>
+    </main>
+  </div>
+
+  <!-- Floating Chatbot Launcher Button -->
+  <button id="chatbot-launcher" class="chatbot-launcher-btn" title="Open AI Policy Assistant">
+    <i class="bi bi-chat-dots-fill"></i>
+    <span class="pulse-badge"></span>
+  </button>
+
+  <!-- Floating Chatbot Window -->
+  <div id="chatbot-floating-window" class="chatbot-floating-window">
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <div class="chat-avatar"><i class="bi bi-robot"></i></div>
+        <div class="chat-header-title">
+          <h6>AI Banking Assistant</h6>
+          <span class="chat-status-indicator">Online</span>
+        </div>
+      </div>
+      <div class="chat-header-actions">
+        <button id="chat-minimize-btn" title="Minimize"><i class="bi bi-dash-lg"></i></button>
+        <button id="chat-close-btn" title="Close"><i class="bi bi-x-lg"></i></button>
+      </div>
+    </div>
+    <div id="chat-context-banner" class="chat-context-badge" style="display: none;"></div>
+    <div class="chat-messages" id="chat-messages-container">
+      <div class="message assistant">
+        <div class="message-bubble">
+          <div class="small fw-bold text-primary mb-1"><i class="bi bi-robot text-warning me-1"></i>AI Assistant</div>
+          <p class="mb-1">Hello! Looking for a specific policy? Ask me to compare loans or explain terms.</p>
+        </div>
+      </div>
+    </div>
+    <div class="chat-suggestions">
+      <span class="suggestion-chip">Lowest home loan rate?</span>
+      <span class="suggestion-chip">Compare fixed deposits</span>
+    </div>
+    <form class="chat-input-bar" id="chat-input-form">
+      <input type="text" id="chat-message-input" placeholder="Type your banking question..." required autocomplete="off">
+      <button type="submit" class="chat-send-btn"><i class="bi bi-send-fill"></i></button>
+    </form>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container position-fixed top-0 end-0 p-3"></div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Application JS -->
+  <script src="../js/api.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/policies.js"></script>
+  <script src="../js/chatbot.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (isAuthenticated()) {
+        setupDashboardLayout('client');
+      }
+    });
+  </script>
+</body>
+</html>

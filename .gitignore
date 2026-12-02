@@ -1,0 +1,31 @@
+# Virtual Environments
+venv/
+env/
+.venv/
+backend/venv/
+
+# Python cache & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+
+# Environment variables & secrets
+.env
+backend/.env
+*.env.local
+
+# Database temporary backups / runtime stores
+backend/database/mongodb_store.json
+
+# IDE & Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store

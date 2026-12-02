@@ -1,0 +1,24 @@
+# Flask web framework for RESTful API architecture
+Flask>=3.0.0
+
+# Cross-Origin Resource Sharing (CORS) support for independent frontend integration
+Flask-Cors>=4.0.0
+
+# Pure-Python MySQL database driver with DictCursor support
+PyMySQL>=1.1.0
+
+# Cryptographic primitives and secure password hashing standards
+cryptography>=42.0.0
+
+# Environment variable loader from .env files
+python-dotenv>=1.0.0
+
+# HTTP requests library for external API communication
+requests>=2.31.0
+
+# Google Gemini Generative AI SDK for policy explanation assistant (with offline fallback)
+google-generativeai>=0.7.0
+
+# MongoDB driver & Embedded / Mock engine for zero-setup execution
+pymongo>=4.6.0
+mongomock>=4.3.0

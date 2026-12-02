@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Policy Specifications & Reviews | Policy Info Website for Banking Clients</title>
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/chatbot.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-dark navbar-banking sticky-top">
+    <div class="container-fluid px-3">
+      <div class="d-flex align-items-center gap-2">
+        <button class="btn btn-link text-white d-lg-none p-0 me-2" id="sidebar-toggle-btn" aria-label="Toggle navigation">
+          <i class="bi bi-list fs-3"></i>
+        </button>
+        <a class="navbar-brand" href="../client/dashboard.html">
+          <img src="../assets/images/logo.svg" alt="BankPolicy Logo" height="32">
+        </a>
+      </div>
+
+      <div class="d-flex align-items-center gap-3">
+        <a href="../client/policies.html" class="btn btn-sm btn-outline-light">
+          <i class="bi bi-arrow-left me-1"></i> Back to Catalog
+        </a>
+        <div class="dropdown">
+          <button class="btn btn-link text-white text-decoration-none dropdown-toggle d-flex align-items-center gap-2 p-0" type="button" data-bs-toggle="dropdown">
+            <div class="user-avatar display-user-avatar" style="width: 32px; height: 32px; font-size: 0.85rem; border-radius: 50%; background: var(--secondary-blue); display: flex; align-items: center; justify-content: center; font-weight: bold;">U</div>
+            <span class="d-none d-md-inline display-user-name fw-semibold small">Client</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow">
+            <li><a class="dropdown-item" href="../client/profile.html"><i class="bi bi-person me-2"></i>My Profile</a></li>
+            <li><a class="dropdown-item" href="../client/my-policies.html"><i class="bi bi-folder-check me-2"></i>My Policies</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><button class="dropdown-item text-danger" onclick="logout()"><i class="bi bi-box-arrow-right me-2"></i>Logout</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Layout Wrapper -->
+  <div class="dashboard-wrapper">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar">
+      <div class="sidebar-header">
+        <div class="user-avatar display-user-avatar">U</div>
+        <div class="user-info">
+          <div class="user-name display-user-name">Client User</div>
+          <div class="user-role display-user-role">CLIENT</div>
+        </div>
+      </div>
+
+      <ul class="sidebar-menu">
+        <li class="menu-category">Main Menu</li>
+        <li class="menu-item">
+          <a href="../client/dashboard.html" class="menu-link">
+            <i class="bi bi-speedometer2"></i>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li class="menu-item">
+          <a href="../client/policies.html" class="menu-link active">
+            <i class="bi bi-collection"></i>
+            <span>Browse Policies</span>
+          </a>
+        </li>
+        <li class="menu-item">
+          <a href="../client/my-policies.html" class="menu-link">
+            <i class="bi bi-bookmark-check"></i>
+            <span>My Policies</span>
+          </a>
+        </li>
+        <li class="menu-item">
+          <a href="../client/reviews.html" class="menu-link">
+            <i class="bi bi-star"></i>
+            <span>My Reviews</span>
+          </a>
+        </li>
+
+        <li class="menu-category">Intelligence</li>
+        <li class="menu-item">
+          <a href="../client/chatbot.html" class="menu-link">
+            <i class="bi bi-robot"></i>
+            <span>AI Policy Assistant</span>
+          </a>
+        </li>
+
+        <li class="menu-category">Account</li>
+        <li class="menu-item">
+          <a href="../client/profile.html" class="menu-link">
+            <i class="bi bi-person-gear"></i>
+            <span>Profile Settings</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-outline-light w-100 btn-sm d-flex align-items-center justify-content-center gap-2" onclick="logout()">
+          <i class="bi bi-box-arrow-right"></i> Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-content">
+      <!-- Breadcrumb -->
+      <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb small">
+          <li class="breadcrumb-item"><a href="../client/dashboard.html">Dashboard</a></li>
+          <li class="breadcrumb-item"><a href="../client/policies.html">Policies</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Policy Details</li>
+        </ol>
+      </nav>
+
+      <!-- Details Container (Populated via policies.js) -->
+      <div id="policy-details-container">
+        <div class="text-center py-5">
+          <div class="spinner-border text-primary" role="status"></div>
+          <p class="mt-2 text-muted">Loading policy specifications...</p>
+        </div>
+      </div>
+
+      <!-- Reviews & Feedback Section -->
+      <div class="row g-4 mt-2">
+        <!-- Review Submission Card -->
+        <div class="col-lg-5">
+          <div class="banking-card p-4 h-100">
+            <h5 class="fw-bold text-dark mb-2"><i class="bi bi-pencil-square text-primary me-2"></i>Rate & Review This Policy</h5>
+            <p class="text-muted small mb-3">Help your fellow banking clients make informed decisions by submitting your review.</p>
+
+            <form id="submit-review-form">
+              <input type="hidden" id="review_rating_input" value="5">
+
+              <div class="mb-3 text-center py-2 bg-light rounded">
+                <label class="form-label small text-secondary fw-semibold d-block mb-1">Your Star Rating</label>
+                <div id="interactive-star-container" class="d-inline-flex gap-2 fs-3 cursor-pointer" style="cursor: pointer;">
+                  <i class="bi bi-star-fill text-warning star-picker-icon" data-value="1"></i>
+                  <i class="bi bi-star-fill text-warning star-picker-icon" data-value="2"></i>
+                  <i class="bi bi-star-fill text-warning star-picker-icon" data-value="3"></i>
+                  <i class="bi bi-star-fill text-warning star-picker-icon" data-value="4"></i>
+                  <i class="bi bi-star-fill text-warning star-picker-icon" data-value="5"></i>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="review_title" class="form-label small text-secondary fw-semibold">Review Headline / Summary</label>
+                <input type="text" class="form-control" id="review_title" placeholder="e.g. Great loan terms and transparent processing">
+              </div>
+
+              <div class="mb-3">
+                <label for="review_text" class="form-label small text-secondary fw-semibold">Your Detailed Experience *</label>
+                <textarea class="form-control" id="review_text" rows="4" placeholder="Mention transparency of interest rate, processing ease, customer service, or hidden terms..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary w-100">
+                <i class="bi bi-send me-1"></i> Submit Review
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Verified Reviews List -->
+        <div class="col-lg-7">
+          <div class="banking-card p-4 h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+              <h5 class="fw-bold text-dark mb-0"><i class="bi bi-chat-left-quote text-warning me-2"></i>Verified Client Reviews</h5>
+              <span class="badge bg-light text-dark border">Community Feedback</span>
+            </div>
+            
+            <div id="policy-reviews-list">
+              <div class="text-center py-4">
+                <div class="spinner-border spinner-border-sm text-primary"></div>
+                <span class="ms-2 small text-muted">Loading reviews...</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Floating Chatbot Launcher Button -->
+  <button id="chatbot-launcher" class="chatbot-launcher-btn" title="Open AI Policy Assistant">
+    <i class="bi bi-chat-dots-fill"></i>
+    <span class="pulse-badge"></span>
+  </button>
+
+  <!-- Floating Chatbot Window -->
+  <div id="chatbot-floating-window" class="chatbot-floating-window">
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <div class="chat-avatar"><i class="bi bi-robot"></i></div>
+        <div class="chat-header-title">
+          <h6>AI Banking Assistant</h6>
+          <span class="chat-status-indicator">Online</span>
+        </div>
+      </div>
+      <div class="chat-header-actions">
+        <button id="chat-minimize-btn" title="Minimize"><i class="bi bi-dash-lg"></i></button>
+        <button id="chat-close-btn" title="Close"><i class="bi bi-x-lg"></i></button>
+      </div>
+    </div>
+    <div id="chat-context-banner" class="chat-context-badge" style="display: none;"></div>
+    <div class="chat-messages" id="chat-messages-container">
+      <div class="message assistant">
+        <div class="message-bubble">
+          <div class="small fw-bold text-primary mb-1"><i class="bi bi-robot text-warning me-1"></i>AI Assistant</div>
+          <p class="mb-1">Hello! Ask me any questions regarding the terms, eligibility, or calculation of this policy.</p>
+        </div>
+      </div>
+    </div>
+    <div class="chat-suggestions">
+      <span class="suggestion-chip">What is the tenure?</span>
+      <span class="suggestion-chip">Explain eligibility criteria</span>
+    </div>
+    <form class="chat-input-bar" id="chat-input-form">
+      <input type="text" id="chat-message-input" placeholder="Type your banking question..." required autocomplete="off">
+      <button type="submit" class="chat-send-btn"><i class="bi bi-send-fill"></i></button>
+    </form>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container position-fixed top-0 end-0 p-3"></div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Application JS -->
+  <script src="../js/api.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/policies.js"></script>
+  <script src="../js/reviews.js"></script>
+  <script src="../js/chatbot.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (isAuthenticated()) {
+        setupDashboardLayout('client');
+      }
+    });
+  </script>
+</body>
+</html>
