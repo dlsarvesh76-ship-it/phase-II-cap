@@ -31,3 +31,5 @@ Desktop.ini
 .DS_Store
 
 backend/database/mysql_dump.json
+
+backend/database/mysql_dump.json
